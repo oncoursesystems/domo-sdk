@@ -9,28 +9,14 @@ on:
       - master
   workflow_dispatch:
 
-jobs:
-  build:
-    strategy:
-      fail-fast: false
-      matrix:
-        target: [netstandard2.0, netstandard2.1, net6.0, net7.0]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-          
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v5
-        with:
-          dotnet-version: |
-            6.0.x
-            7.0.x
-      
-      - name: Restore test dependencies
-        run: dotnet restore
+permissions:
+  contents: read
 
-      - name: Build
-        run: dotnet build -c release -f ${{ matrix.target }} --no-restore
+jobs:
+  ci:
+    uses: oncoursesystems/workflows/.github/workflows/dotnet-ci.yml@main
+    with:
+      dotnet-version: |
+        6.0.x
+        7.0.x
+      test: false
